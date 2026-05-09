@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff9eb5,#ffd6e0,#fff);
+  position:relative;
+}
+
+/* Floating Elements */
+
+.floating{
+  position:absolute;
+  font-size:24px;
+  animation:float 10s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(100vh) rotate(0deg);
+  }
+
+  100%{
+    transform:translateY(-120vh) rotate(360deg);
+  }
+}
+
+/* Phone Frame */
+
+.phone{
+  width:370px;
+  height:760px;
+  border-radius:40px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:
+  0 25px 50px rgba(0,0,0,0.2),
+  inset 0 0 20px rgba(255,255,255,0.2);
+  overflow:hidden;
+  position:relative;
+}
+
+/* Top Notch */
+
+.top-bar{
+  width:120px;
+  height:28px;
+  background:#111;
+  border-radius:0 0 18px 18px;
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+/* Main Content */
+
+.content{
+  padding:70px 25px 30px;
+  text-align:center;
+  color:white;
+}
+
+/* Heart */
+
+.heart{
+  font-size:75px;
+  animation:beat 1s infinite;
+  filter:drop-shadow(0 0 15px rgba(255,0,100,0.6));
+}
+
+@keyframes beat{
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.15);
+  }
+}
+
+h1{
+  margin-top:15px;
+  font-size:34px;
+  text-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.subtitle{
+  margin-top:15px;
+  line-height:1.8;
+  font-size:15px;
+  opacity:0.95;
+}
+
+/* Gift Section */
+
+.gift-section{
+  margin-top:35px;
+}
+
+.gift-title{
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+.gift-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+/* Gift Cards */
+
+.gift{
+  height:130px;
+  background:rgba(255,255,255,0.18);
+  border-radius:25px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  transition:0.4s;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.gift:hover{
+  transform:translateY(-8px) scale(1.05);
+  background:rgba(255,255,255,0.25);
+}
+
+.gift-icon{
+  font-size:42px;
+  margin-bottom:10px;
+}
+
+.gift h3{
+  color:white;
+  font-size:16px;
+}
+
+/* Music Button */
+
+.music-btn{
+  margin-top:25px;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  color:#ff4d6d;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.music-btn:hover{
+  transform:scale(1.03);
+}
+
+/* Popup */
+
+.popup{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.4s;
+  padding:20px;
+}
+
+.popup.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.popup-card{
+  width:100%;
+  max-width:300px;
+  background:white;
+  border-radius:30px;
+  padding:35px 25px;
+  text-align:center;
+  animation:popupShow 0.4s ease;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+@keyframes popupShow{
+  from{
+    transform:scale(0.5) rotate(-10deg);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1) rotate(0deg);
+    opacity:1;
+  }
+}
+
+.popup-card span{
+  font-size:65px;
+}
+
+.popup-card h2{
+  margin-top:15px;
+  color:#ff4d6d;
+}
+
+.popup-card p{
+  margin-top:10px;
+  color:#555;
+  line-height:1.7;
+  font-size:15px;
+}
+
+/* Close Button */
+
+.close-btn{
+  margin-top:22px;
+  border:none;
+  background:#ff4d6d;
+  color:white;
+  padding:12px 28px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:15px;
+  transition:0.3s;
+}
+
+.close-btn:hover{
+  background:#ff2957;
+  transform:scale(1.05);
+}
+
+/* Responsive */
+
+@media(max-width:450px){
+
+  .phone{
+    width:100%;
+    height:95vh;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Items -->
+
+<div class="floating" style="left:10%">💖</div>
+<div class="floating" style="left:25%; animation-delay:2s;">🌸</div>
+<div class="floating" style="left:50%; animation-delay:4s;">✨</div>
+<div class="floating" style="left:75%; animation-delay:1s;">💝</div>
+<div class="floating" style="left:90%; animation-delay:5s;">🌷</div>
+
+<!-- Phone -->
+
+<div class="phone">
+
+  <div class="top-bar"></div>
+
+  <div class="content">
+
+    <div class="heart">❤️</div>
+
+    <h1>Happy Mother's Day</h1>
+
+    <p class="subtitle">
+      Dear Mom,<br>
+      Thank you for every hug,
+      every smile and every sacrifice.
+      You are the reason behind my happiness.
+      I love you forever. 💖
+    </p>
+
+    <!-- Gifts -->
+
+    <div class="gift-section">
+
+      <div class="gift-title">
+        Choose Your Gift 🎁
+      </div>
+
+      <div class="gift-grid">
+
+        <div class="gift"
+        onclick="openGift('🌷','Flowers','Beautiful flowers for the most beautiful Mom in the world.')">
+
+          <div class="gift-icon">🌷</div>
+          <h3>Flowers</h3>
+
+        </div>
+
+        <div class="gift"
+        onclick="openGift('💌','Love Message','Mom, your love is my biggest strength and happiness.')">
+
+          <div class="gift-icon">💌</div>
+          <h3>Message</h3>
+
+        </div>
+
+        <div class="gift"
+        onclick="openGift('🍫','Chocolate','Sweet chocolates for the sweetest mother ever.')">
+
+          <div class="gift-icon">🍫</div>
+          <h3>Chocolate</h3>
+
+        </div>
+
+        <div class="gift"
+        onclick="openGift('👑','Special Surprise','You deserve endless love, happiness and smiles every day.')">
+
+          <div class="gift-icon">👑</div>
+          <h3>Surprise</h3>
+
+        </div>
+
+      </div>
+
+      <button class="music-btn" onclick="toggleMusic()">
+        🎵 Play Music
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Popup -->
+
+  <div class="popup" id="popup">
+
+    <div class="popup-card">
+
+      <span id="popupEmoji">🌷</span>
+
+      <h2 id="popupTitle">Flowers</h2>
+
+      <p id="popupText">
+        Beautiful flowers for Mom
+      </p>
+
+      <button class="close-btn" onclick="closePopup()">
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Audio -->
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=romantic-love-112199.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function openGift(emoji,title,text){
+
+  document.getElementById("popupEmoji").innerHTML=emoji;
+  document.getElementById("popupTitle").innerHTML=title;
+  document.getElementById("popupText").innerHTML=text;
+
+  document.getElementById("popup").classList.add("active");
+}
+
+function closePopup(){
+  document.getElementById("popup").classList.remove("active");
+}
+
+let playing=false;
+
+function toggleMusic(){
+
+  const music=document.getElementById("music");
+  const button=document.querySelector(".music-btn");
+
+  if(!playing){
+
+    music.play();
+    playing=true;
+    button.innerHTML="⏸ Pause Music";
+
+  }
+
+  else{
+
+    music.pause();
+    playing=false;
+    button.innerHTML="🎵 Play Music";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
